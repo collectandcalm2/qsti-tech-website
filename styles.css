@@ -288,11 +288,11 @@ main {
   margin-bottom: 1rem;
 }
 
-.content a {
+.content a:not(.btn) {
   color: var(--accent);
 }
 
-.content a:hover {
+.content a:not(.btn):hover {
   text-decoration: underline;
 }
 
