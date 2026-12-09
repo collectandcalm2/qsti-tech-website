@@ -10,9 +10,11 @@ Built as a clean, modern, professional site suitable for deployment on **Cloudfl
 - `about.html` — About the company
 - `services.html` — Detailed services
 - `contact.html` — Contact information
-- `privacy.html` — Privacy Policy
+- `privacy.html` — Privacy Policy, including California and GDPR rights
 - `cookies.html` — Cookie Policy
+- `accessibility.html` — Accessibility statement
 - `terms.html` — Terms of Service
+- `fonts/` — Self-hosted Inter (SIL Open Font License)
 - `styles.css` — Shared stylesheet (dark theme)
 - `circuit.svg` — Circuit-board silhouette used as the page background
 
