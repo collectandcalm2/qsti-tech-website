@@ -12,7 +12,8 @@ Built as a clean, modern, professional site suitable for deployment on **Cloudfl
 - `contact.html` — Contact information
 - `privacy.html` — Privacy Policy
 - `terms.html` — Terms of Service
-- `styles.css` — Shared stylesheet (dark/light via system preference)
+- `styles.css` — Shared stylesheet (dark theme)
+- `circuit.svg` — Circuit-board silhouette used as the page background
 
 ## Deployment on Cloudflare Pages
 
@@ -21,4 +22,4 @@ Built as a clean, modern, professional site suitable for deployment on **Cloudfl
 3. Build settings: Framework preset = **None**, Build command = (leave empty), Build output directory = `/`.
 4. Deploy. Then add the custom domain `qsti.tech` (and `www.qsti.tech` if desired) in the Pages project settings. Since the domain is already on Cloudflare, DNS will be handled automatically.
 
-The site uses system color preference for dark/light mode and is fully responsive.
+The site is dark mode, with a circuit-board silhouette in the background, and is fully responsive.
