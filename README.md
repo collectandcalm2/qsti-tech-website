@@ -11,6 +11,7 @@ Built as a clean, modern, professional site suitable for deployment on **Cloudfl
 - `services.html` — Detailed services
 - `contact.html` — Contact information
 - `privacy.html` — Privacy Policy
+- `cookies.html` — Cookie Policy
 - `terms.html` — Terms of Service
 - `styles.css` — Shared stylesheet (dark theme)
 - `circuit.svg` — Circuit-board silhouette used as the page background
