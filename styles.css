@@ -223,10 +223,18 @@ main {
   margin-bottom: 1rem;
 }
 
+.services-overview h2:first-of-type {
+  margin-bottom: 0.25rem;
+}
+
 .services-overview .lead {
   max-width: 42rem;
   margin: 0 auto 2.5rem;
   text-align: center;
+}
+
+.services-overview h2:first-of-type + .lead {
+  margin-bottom: 4.5rem;
 }
 
 .services-overview h2:not(:first-child) {
