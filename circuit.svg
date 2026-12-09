@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <g stroke="#7dd3fc" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="28" y="22" width="1544" height="956" rx="28"/>
+
+    <circle cx="86" cy="78" r="12"/>
+    <circle cx="1514" cy="78" r="12"/>
+    <circle cx="86" cy="922" r="12"/>
+    <circle cx="1514" cy="922" r="12"/>
+
+    <!-- Left processor -->
+    <rect x="78" y="168" width="210" height="132" rx="6"/>
+    <circle cx="183" cy="168" r="8"/>
+    <path d="M110 168 v-34 M142 168 v-22 M174 168 v-46 M206 168 v-22 M238 168 v-34 M262 168 v-50"/>
+    <path d="M110 300 v36 M150 300 v52 M190 300 v28 M230 300 v48 M262 300 v24"/>
+    <path d="M78 198 h-36 M78 230 h-48 M78 262 h-28 M78 286 h-44"/>
+    <path d="M288 196 h36 v-48 M288 232 h52 M288 268 h36 v40"/>
+
+    <!-- Left memory -->
+    <rect x="92" y="430" width="168" height="44" rx="4"/>
+    <rect x="92" y="494" width="168" height="44" rx="4"/>
+    <rect x="92" y="558" width="168" height="44" rx="4"/>
+    <path d="M116 430 v-28 M156 430 v-40 M196 430 v-28 M236 430 v-52"/>
+    <path d="M116 602 v32 M164 602 v48 M220 602 v28"/>
+    <path d="M92 452 h-40 M92 516 h-52 M92 580 h-32"/>
+    <path d="M260 452 h40 M260 516 h56 M260 580 h32"/>
+
+    <!-- Left lower gate -->
+    <rect x="104" y="700" width="150" height="96" rx="6"/>
+    <path d="M132 700 v-36 M168 700 v-24 M204 700 v-44"/>
+    <path d="M132 796 v28 M176 796 v44 M220 796 v28"/>
+    <path d="M104 732 h-40 M104 768 h-28"/>
+    <path d="M254 728 h48 M254 764 h32"/>
+
+    <!-- Right transceiver -->
+    <rect x="1310" y="160" width="196" height="124" rx="6"/>
+    <path d="M1342 160 v-36 M1382 160 v-52 M1422 160 v-24 M1462 160 v-40"/>
+    <path d="M1342 284 v32 M1390 284 v52 M1438 284 v28 M1474 284 v44"/>
+    <path d="M1506 192 h40 M1506 228 h56 M1506 260 h32"/>
+    <path d="M1310 196 h-44 M1310 236 h-64 M1310 268 h-36"/>
+
+    <!-- Right I/O -->
+    <rect x="1336" y="470" width="172" height="150" rx="6"/>
+    <path d="M1368 470 v-40 M1412 470 v-64 M1456 470 v-36"/>
+    <path d="M1368 620 v36 M1416 620 v56 M1464 620 v32"/>
+    <path d="M1508 510 h40 M1508 554 h56 M1508 594 h32"/>
+    <path d="M1336 514 h-52 M1336 562 h-72 M1336 598 h-40"/>
+
+    <!-- Right lower package -->
+    <rect x="1348" y="720" width="160" height="88" rx="6"/>
+    <path d="M1380 720 v-32 M1424 720 v-48 M1468 720 v-28"/>
+    <path d="M1380 808 v32 M1432 808 v48"/>
+    <path d="M1508 752 h36 M1508 784 h24"/>
+    <path d="M1348 748 h-48 M1348 784 h-28"/>
+
+    <!-- Edge traces that stay on the rim -->
+    <path d="M86 110 v40 M1514 110 v48"/>
+    <path d="M48 150 h30 M48 360 h22 M48 680 h26 M1552 170 h-28 M1552 400 h-22 M1552 740 h-30"/>
+    <path d="M160 22 v36 M360 22 v24 M1240 22 v36 M1440 22 v24"/>
+    <path d="M200 978 v-28 M420 978 v-20 M1180 978 v-28 M1400 978 v-20"/>
+    <path d="M220 948 h80 M1280 948 h100"/>
+  </g>
+  <g fill="#7dd3fc">
+    <circle cx="86" cy="78" r="3.2"/>
+    <circle cx="1514" cy="78" r="3.2"/>
+    <circle cx="86" cy="922" r="3.2"/>
+    <circle cx="1514" cy="922" r="3.2"/>
+    <circle cx="110" cy="134" r="2.5"/>
+    <circle cx="142" cy="146" r="2.5"/>
+    <circle cx="174" cy="122" r="2.5"/>
+    <circle cx="206" cy="146" r="2.5"/>
+    <circle cx="238" cy="134" r="2.5"/>
+    <circle cx="262" cy="118" r="2.5"/>
+    <circle cx="42" cy="230" r="2.5"/>
+    <circle cx="30" cy="262" r="2.5"/>
+    <circle cx="324" cy="148" r="2.5"/>
+    <circle cx="340" cy="232" r="2.5"/>
+    <circle cx="52" cy="452" r="2.5"/>
+    <circle cx="40" cy="516" r="2.5"/>
+    <circle cx="300" cy="452" r="2.5"/>
+    <circle cx="316" cy="516" r="2.5"/>
+    <circle cx="64" cy="732" r="2.5"/>
+    <circle cx="302" cy="728" r="2.5"/>
+    <circle cx="1342" cy="124" r="2.5"/>
+    <circle cx="1382" cy="108" r="2.5"/>
+    <circle cx="1462" cy="120" r="2.5"/>
+    <circle cx="1546" cy="192" r="2.5"/>
+    <circle cx="1562" cy="228" r="2.5"/>
+    <circle cx="1266" cy="196" r="2.5"/>
+    <circle cx="1246" cy="236" r="2.5"/>
+    <circle cx="1284" cy="514" r="2.5"/>
+    <circle cx="1264" cy="562" r="2.5"/>
+    <circle cx="1548" cy="554" r="2.5"/>
+    <circle cx="1300" cy="748" r="2.5"/>
+    <circle cx="1544" cy="752" r="2.5"/>
+    <circle cx="220" cy="948" r="2.4"/>
+    <circle cx="1380" cy="948" r="2.4"/>
+  </g>
+</svg>
