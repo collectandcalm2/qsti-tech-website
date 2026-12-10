@@ -875,28 +875,127 @@ footer .container {
   }
 }
 
-.resource-layout {
+body.page-resources > header {
+  z-index: 100;
+}
+
+body.page-resources main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+body.page-resources::before {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0 280px, #000 280px);
+  mask-image: linear-gradient(90deg, transparent 0 280px, #000 280px);
+}
+
+.resource-frame {
+  flex: 1;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr) 280px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.resource-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+}
+
+body.page-resources.resource-short .resource-frame {
+  grid-template-rows: 1fr;
+}
+
+body.page-resources.resource-short .resource-stage {
+  justify-content: center;
+}
+
+.tutorial-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 340px));
+  justify-content: center;
   gap: 2rem;
   align-items: start;
 }
 
-.resource-layout > * {
-  min-width: 0;
+.resource-center {
+  width: min(1000px, 100%);
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+body.page-resources .page-header {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0 0 1.5rem;
+  text-align: center;
+}
+
+body.page-resources .content {
+  padding: 0;
+}
+
+body.page-resources .content h2,
+body.page-resources .downloads-heading,
+body.page-resources .downloads-subheading,
+body.page-resources .content > p,
+body.page-resources .package-intro {
+  text-align: center;
+}
+
+body.page-resources .package-card,
+body.page-resources .package-card p,
+body.page-resources .tutorial-card,
+body.page-resources .tutorial-card p,
+body.page-resources .glossary-term,
+body.page-resources .glossary-term p,
+body.page-resources .term-block {
+  text-align: left;
+}
+
+body.page-resources .package-grid,
+body.page-resources .tutorial-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+body.page-resources .package-card,
+body.page-resources .tutorial-card {
+  flex: 0 1 300px;
+  width: 300px;
+  max-width: 100%;
+}
+
+body.page-resources .tutorial-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+body.page-resources .letter-bar {
+  justify-content: center;
 }
 
 .resource-tree {
-  position: sticky;
-  top: 5.5rem;
-  max-height: calc(100vh - 6.5rem);
+  position: fixed;
+  z-index: 40;
+  top: 70px;
+  left: 0;
+  bottom: 0;
+  width: 280px;
   overflow: auto;
-  padding: 0.75rem 0.55rem 0.85rem;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: #0b1220;
+  padding: 1rem 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #1e293b;
   font-family: "DejaVu Sans Mono", "Cascadia Mono", "Liberation Mono", ui-monospace, monospace;
-  font-size: 0.8125rem;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -996,8 +1095,8 @@ footer .container {
   white-space: pre;
 }
 
-.content a.tree-link {
-  color: var(--text);
+.resource-tree a.tree-link {
+  color: #f8fafc;
   text-decoration: none;
   padding: 0 0.25rem;
   border-radius: 0.2rem;
@@ -1005,18 +1104,23 @@ footer .container {
   min-width: 0;
 }
 
-.content a.tree-link.is-folder {
+.resource-tree a.tree-link.is-folder {
   color: var(--accent);
 }
 
-.content a.tree-link:hover {
+.resource-tree a.tree-link:hover {
   text-decoration: underline;
 }
 
-.content a.tree-link.is-current {
-  background: rgba(226, 232, 240, 0.14);
-  box-shadow: inset 2px 0 0 var(--accent);
+.resource-tree a.tree-link.is-current {
+  background: rgba(6, 182, 212, 0.28);
+  color: #f8fafc;
+  box-shadow: none;
   text-decoration: none;
+}
+
+.resource-tree a.tree-link.is-folder.is-current {
+  color: var(--accent);
 }
 
 .tutorial-list {
@@ -1184,18 +1288,43 @@ footer .container {
   text-decoration: underline;
 }
 
+@media (max-width: 1300px) {
+  .resource-frame {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .resource-spacer {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
-  .resource-layout {
-    grid-template-columns: 1fr;
+  body.page-resources::before {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .resource-frame {
+    display: block;
+  }
+
+  .resource-gutter,
+  .resource-spacer {
+    display: none;
   }
 
   .resource-tree {
     position: static;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    width: auto;
     max-height: none;
     overflow: visible;
     padding: 0;
     border: 0;
     background: transparent;
+    font-size: 16px;
   }
 
   .resource-tree-toggle {
@@ -1206,9 +1335,9 @@ footer .container {
     min-height: 44px;
     margin-bottom: 0.75rem;
     padding: 0.55rem 0.85rem;
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background: #0b1220;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: var(--text);
     font-family: "DejaVu Sans Mono", "Cascadia Mono", "Liberation Mono", ui-monospace, monospace;
     font-size: 0.95rem;
@@ -1216,16 +1345,23 @@ footer .container {
     cursor: pointer;
   }
 
+  .tutorial-columns {
+    grid-template-columns: 1fr;
+  }
+
   .resource-tree-panel {
     display: none;
+    padding-left: 1rem;
+    padding-right: 1rem;
     box-sizing: border-box;
     width: 100%;
     max-width: 100%;
     margin-bottom: 1.25rem;
-    padding: 0.85rem 0.75rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background: #0b1220;
+    padding: 0.25rem 0 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
     overflow-x: auto;
   }
 

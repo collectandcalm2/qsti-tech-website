@@ -25,9 +25,9 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
-<body>
+<body class="page-resources">
   <a class="skip-link" href="#content">Skip to content</a>
   <header>
     <div class="container site-header-inner">
@@ -48,14 +48,9 @@
   </header>
 
   <main id="content" tabindex="-1">
-    <section class="page-header">
-      <div class="container">
-        <h1>Glossary &amp; Wiki</h1>
-        <p>Plain-English definitions for terms we use with customers.</p>
-      </div>
-    </section>
-    <section class="content">
-      <div class="container resource-layout">
+    <div class="resource-frame">
+      <div class="resource-gutter" aria-hidden="true"></div>
+      <div class="resource-stage">
         <aside class="resource-tree" aria-label="Resources">
           <button type="button" class="resource-tree-toggle" aria-expanded="false" aria-controls="resource-tree-panel">
             <span class="browse-caret" aria-hidden="true">▸</span> browse ~/resources
@@ -87,8 +82,15 @@
             </ul>
           </div>
         </aside>
-        <div class="resource-main">
-          <nav class="letter-bar" aria-label="Jump to a letter">
+        <div class="resource-center">
+          <section class="page-header">
+      <div class="resource-heading">
+        <h1>Glossary &amp; Wiki</h1>
+        <p>Plain-English definitions for terms we use with customers.</p>
+      </div>
+    </section>
+          <section class="content">
+            <nav class="letter-bar" aria-label="Jump to a letter">
 <span>A</span>
 <a href="#letter-b">B</a>
 <span>C</span>
@@ -289,9 +291,11 @@
 <p><a class="wiki-link" href="https://en.wikipedia.org/wiki/Wi-Fi" target="_blank" rel="noopener">Wikipedia ↗</a></p>
 </article>
 </section>
+          </section>
         </div>
       </div>
-    </section>
+      <div class="resource-spacer" aria-hidden="true"></div>
+    </div>
   </main>
 
   <footer>
@@ -320,6 +324,6 @@
   <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
   <script src="consent.js"></script>
   <script src="nav.js"></script>
-  <script src="resources.js?v=1"></script>
+  <script src="resources.js?v=2"></script>
 </body>
 </html>

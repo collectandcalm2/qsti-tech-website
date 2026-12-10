@@ -25,9 +25,9 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
-<body>
+<body class="page-resources">
   <a class="skip-link" href="#content">Skip to content</a>
   <header>
     <div class="container site-header-inner">
@@ -48,14 +48,9 @@
   </header>
 
   <main id="content" tabindex="-1">
-    <section class="page-header">
-      <div class="container">
-        <h1>Resources</h1>
-        <p>Downloads, tutorials, cheat sheets, and a glossary.</p>
-      </div>
-    </section>
-    <section class="content">
-      <div class="container resource-layout">
+    <div class="resource-frame">
+      <div class="resource-gutter" aria-hidden="true"></div>
+      <div class="resource-stage">
         <aside class="resource-tree" aria-label="Resources">
           <button type="button" class="resource-tree-toggle" aria-expanded="false" aria-controls="resource-tree-panel">
             <span class="browse-caret" aria-hidden="true">▸</span> browse ~/resources
@@ -87,9 +82,15 @@
             </ul>
           </div>
         </aside>
-        <div class="resource-main">
-          
-<p class="package-intro">These links open each project's own site. We can walk you through choosing an image and installing it. Start with a free consultation if you want us to do that with you.</p>
+        <div class="resource-center">
+          <section class="page-header">
+      <div class="resource-heading">
+        <h1>Resources</h1>
+        <p>Downloads, tutorials, cheat sheets, and a glossary.</p>
+      </div>
+    </section>
+          <section class="content">
+            <p class="package-intro">These links open each project's own site. We can walk you through choosing an image and installing it. Start with a free consultation if you want us to do that with you.</p>
 <div id="downloads">
   <h2 id="linux-operating-systems" class="downloads-heading">Linux operating systems</h2>
   <div class="package-grid">
@@ -186,10 +187,11 @@
     <a href="contact.html" class="btn btn-secondary">Ask us which one to use</a>
   </div>
 </div>
-
+          </section>
         </div>
       </div>
-    </section>
+      <div class="resource-spacer" aria-hidden="true"></div>
+    </div>
   </main>
 
   <footer>
@@ -218,6 +220,6 @@
   <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
   <script src="consent.js"></script>
   <script src="nav.js"></script>
-  <script src="resources.js?v=1"></script>
+  <script src="resources.js?v=2"></script>
 </body>
 </html>
