@@ -478,11 +478,46 @@ footer {
 }
 
 footer .container {
+  display: block;
+}
+
+.footer-contact {
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+
+.footer-name {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.footer-tagline {
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.footer-contact address {
+  font-style: normal;
+  margin-bottom: 0.35rem;
+}
+
+.footer-contact a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+
+.footer-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
 }
 
 .footer-links {
@@ -543,9 +578,13 @@ footer .container {
     font-size: 0.9rem;
   }
 
-  footer .container {
-    flex-direction: column;
+  footer .container,
+  .footer-bar {
     text-align: center;
+  }
+
+  .footer-bar {
+    flex-direction: column;
   }
 
   .footer-links {
