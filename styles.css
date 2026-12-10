@@ -316,6 +316,17 @@ main {
   max-width: 40rem;
 }
 
+.hero .tagline {
+  margin-bottom: 0.35rem;
+}
+
+.client-line {
+  max-width: 40rem;
+  margin: 0 auto 1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
 .featured-strip {
   padding: 2.5rem 0 0;
 }
@@ -383,6 +394,18 @@ main {
   color: #0f172a;
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+.package-card .package-fit {
+  align-self: flex-start;
+  margin: 0 0 0.65rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid #94a3b8;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .package-card ul {
