@@ -958,10 +958,38 @@ body.page-resources.resource-short .resource-stage {
 
 .tutorial-columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(280px, 340px));
+  grid-template-columns: 1fr 1fr;
   justify-content: center;
+  align-items: stretch;
   gap: 2rem;
-  align-items: start;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.tutorial-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+body.page-resources .tutorial-section > h2,
+.tutorial-section > h2 {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.tutorial-section-desc {
+  margin: 0 0 1.25rem;
+  text-align: center;
+  min-height: 3em;
+  line-height: 1.5;
+  color: var(--text);
 }
 
 .resource-center {
@@ -999,25 +1027,37 @@ body.page-resources .term-block {
   text-align: left;
 }
 
-body.page-resources .package-grid,
-body.page-resources .tutorial-list {
+body.page-resources .package-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
 }
 
-body.page-resources .package-card,
-body.page-resources .tutorial-card {
+body.page-resources .package-card {
   flex: 0 1 300px;
   width: 300px;
   max-width: 100%;
+}
+
+body.page-resources .tutorial-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  justify-content: stretch;
+  flex: 1 1 auto;
+  width: 100%;
+  margin: 0;
 }
 
 body.page-resources .tutorial-card {
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  height: 100%;
 }
 
 body.page-resources .letter-bar {
@@ -1160,25 +1200,28 @@ body.page-resources .letter-bar {
 
 .tutorial-list {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 1.25rem;
 }
 
 .tutorial-card {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   background: var(--card-bg);
   border: 1px solid rgba(0, 0, 0, 0.85);
   border-radius: 0.75rem;
   padding: 1rem;
   box-shadow: var(--shadow-deep);
+  height: 100%;
 }
 
 .tutorial-thumb {
   display: grid;
   place-items: center;
-  min-height: 120px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
   border-radius: 0.5rem;
   background: var(--black);
   border: 1px solid var(--border);
@@ -1188,16 +1231,33 @@ body.page-resources .letter-bar {
   text-transform: uppercase;
 }
 
+.tutorial-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  margin-top: 1rem;
+  min-height: 0;
+}
+
 .tutorial-card h3 {
   margin: 0 0 0.4rem;
   color: var(--text);
   font-size: 1.25rem;
 }
 
+.tutorial-card-body > p {
+  margin: 0 0 0.75rem;
+}
+
 .tutorial-meta {
   margin: 0 0 0.85rem;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+.tutorial-card-body > .btn {
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 .term-block {
@@ -1426,6 +1486,13 @@ body.page-resources .letter-bar {
 
   .tutorial-columns {
     grid-template-columns: 1fr;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tutorial-section-desc {
+    min-height: 0;
   }
 
   .resource-tree-panel {
@@ -1446,14 +1513,7 @@ body.page-resources .letter-bar {
     display: block;
   }
 
-  .tutorial-card,
   .term-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .tutorial-card {
     grid-template-columns: 1fr;
   }
 }
