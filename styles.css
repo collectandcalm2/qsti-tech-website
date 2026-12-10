@@ -517,7 +517,8 @@ main {
 }
 
 .content .package-card h2,
-.package-card h3 {
+.package-card h3,
+.package-card h4 {
   margin: 0 0 0.75rem;
   font-size: 1.35rem;
   line-height: 1.3;
@@ -527,6 +528,22 @@ main {
 .content .downloads-heading {
   text-align: center;
   margin: 0 0 1.5rem;
+}
+
+.content .downloads-section {
+  margin-top: 3rem;
+}
+
+.content .downloads-subheading {
+  text-align: center;
+  margin: 2.5rem 0 1.5rem;
+  color: var(--accent);
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.content .package-intro + .downloads-subheading {
+  margin-top: 1.5rem;
 }
 
 .content p {
