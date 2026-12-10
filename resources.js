@@ -9,8 +9,6 @@
     tree.classList.toggle("is-open", open);
     if (!browse) return;
     browse.setAttribute("aria-expanded", open ? "true" : "false");
-    var caret = browse.querySelector(".browse-caret");
-    if (caret) caret.textContent = open ? "▾" : "▸";
   }
 
   if (browse) {
