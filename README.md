@@ -9,6 +9,7 @@ Built as a clean, modern, professional site suitable for deployment on **Cloudfl
 - `index.html` — Home / Hero with services overview
 - `about.html` — About the company
 - `services.html` — Detailed services
+- `downloads.html` — Customer downloads, starting with Linux operating systems
 - `contact.html` — Contact information
 - `privacy.html` — Privacy Policy, including California and GDPR rights
 - `cookies.html` — Cookie Policy
