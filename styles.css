@@ -118,11 +118,69 @@ header {
   backdrop-filter: blur(12px);
 }
 
-nav {
+.site-header-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 70px;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.nav-toggle-bars {
+  position: relative;
+}
+
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-bars::before {
+  top: -7px;
+}
+
+.nav-toggle-bars::after {
+  top: 7px;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars {
+  background: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
+  top: 0;
+  transform: rotate(-45deg);
 }
 
 .logo {
@@ -616,9 +674,41 @@ footer .container {
     background-size: auto, 760px auto, 760px auto;
   }
 
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-header-inner {
+    position: relative;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
   .nav-links {
-    gap: 1rem;
-    font-size: 0.9rem;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.35rem 0;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    font-size: 1.05rem;
   }
 
   footer .container {
@@ -638,25 +728,7 @@ footer .container {
     padding-right: 1rem;
   }
 
-  nav {
-    height: auto;
-    min-height: 60px;
-    padding: 0.7rem 0;
-  }
-
   .logo {
     font-size: 1.15rem;
-  }
-
-  nav {
-    flex-wrap: wrap;
-    row-gap: 0.35rem;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.55rem 0.7rem;
-    font-size: 0.8rem;
   }
 }
