@@ -740,16 +740,24 @@ h1, h2, h3, h4 {
 
 .contact-box h2 {
   margin: 0.35rem 0;
+  font-size: 1.5rem;
+  line-height: 1.35;
 }
 
 .contact-box a {
   color: var(--accent);
   text-decoration: none;
-  font-size: 1.5rem;
+  font-size: inherit;
 }
 
 .contact-box a:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .contact-box h2 {
+    font-size: 1.15rem;
+  }
 }
 
 .mt {
