@@ -738,6 +738,10 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-deep);
 }
 
+.contact-box h2 {
+  margin: 0.35rem 0;
+}
+
 .contact-box a {
   color: var(--accent);
   text-decoration: none;
@@ -791,6 +795,7 @@ footer .container {
 .footer-contact a {
   color: var(--accent);
   font-weight: 600;
+  font-size: max(12px, 1em);
 }
 
 .footer-contact a:hover {
