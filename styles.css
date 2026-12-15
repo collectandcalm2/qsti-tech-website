@@ -352,15 +352,16 @@ h1, h2, h3, h4 {
 }
 
 .hero h1 {
-  font-size: 3rem;
-  font-weight: 700;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: clamp(2rem, 1.15rem + 3.4vw, 3.5rem);
+  font-weight: 750;
   margin-bottom: 1rem;
-  line-height: 1.2;
-  -webkit-text-stroke: 1px var(--black);
-  text-shadow:
-    var(--text-depth),
-    0 0 18px rgba(6, 182, 212, 0.45),
-    0 0 36px rgba(6, 182, 212, 0.25);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  text-shadow: 0 0 22px rgba(6, 182, 212, 0.28);
 }
 
 .hero-subtitle {
@@ -386,6 +387,32 @@ h1, h2, h3, h4 {
   text-decoration: none;
   font-weight: 600;
   transition: all 0.2s;
+}
+
+.hero .hero-cta .btn-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--black);
+  box-shadow: var(--shadow-deep);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(0, 0, 0, 0.65) 100%);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  text-shadow: none;
+  transition: all 0.2s;
+}
+
+.hero .hero-cta .btn-hero:hover,
+.hero .hero-cta .btn-hero:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.8) 100%);
 }
 
 .btn-primary {
@@ -920,10 +947,6 @@ footer .container {
 }
 
 @media (max-width: 768px) {
-  .hero h1 {
-    font-size: 2.25rem;
-  }
-
   body::before {
     background-image:
       linear-gradient(90deg,
@@ -1031,6 +1054,18 @@ footer .container {
     padding-left: 0.7rem;
     padding-right: 0.7rem;
     font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .hero .hero-cta .btn-hero {
+    width: 100%;
   }
 }
 
