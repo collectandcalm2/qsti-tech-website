@@ -1,6 +1,8 @@
 (function () {
   var STORAGE_KEY = "qsti-consent";
   var CLARITY_PROJECT_ID = "";
+  var GA_MEASUREMENT_ID = "G-G4PZK37FPT";
+  var GA_COOKIE_NAMES = ["_ga", "_ga_G4PZK37FPT"];
 
   function gpcOn() {
     return navigator.globalPrivacyControl === true;
@@ -36,6 +38,77 @@
     })(window, document, "clarity", "script", CLARITY_PROJECT_ID);
   }
 
+  function ensureGtag() {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== "function") {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+  }
+
+  function loadGa() {
+    if (gpcOn()) return;
+    ensureGtag();
+    var already = document.querySelector("script[data-ga4]");
+    if (!already) {
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied"
+      });
+    }
+    window.gtag("consent", "update", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "granted"
+    });
+    if (already) return;
+    window.gtag("js", new Date());
+    window.gtag("config", GA_MEASUREMENT_ID);
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_MEASUREMENT_ID;
+    script.setAttribute("data-ga4", "true");
+    document.head.appendChild(script);
+  }
+
+  function clearGaCookies() {
+    var hostname = location.hostname;
+    var domains = [hostname, "." + hostname];
+    var labels = hostname.split(".");
+    if (labels.length > 2) {
+      var parent = labels.slice(1).join(".");
+      domains.push(parent, "." + parent);
+    }
+    var expiry = "expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    GA_COOKIE_NAMES.forEach(function (name) {
+      document.cookie = name + "=; " + expiry + "; Max-Age=0; path=/";
+      domains.forEach(function (domain) {
+        document.cookie = name + "=; " + expiry + "; Max-Age=0; path=/; domain=" + domain;
+      });
+    });
+  }
+
+  function stopAnalytics() {
+    window["ga-disable-" + GA_MEASUREMENT_ID] = true;
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied"
+      });
+    }
+    clearGaCookies();
+  }
+
+  function allowAnalytics() {
+    window["ga-disable-" + GA_MEASUREMENT_ID] = false;
+    loadClarity();
+    loadGa();
+  }
+
   function banner() {
     return document.getElementById("consent-banner");
   }
@@ -61,16 +134,18 @@
     document.body.appendChild(el);
     el.querySelector("#consent-decline").addEventListener("click", function () {
       save("declined");
+      stopAnalytics();
       hide();
     });
     el.querySelector("#consent-accept").addEventListener("click", function () {
       if (gpcOn()) {
         save("declined");
+        stopAnalytics();
         hide();
         return;
       }
       save("accepted");
-      loadClarity();
+      allowAnalytics();
       hide();
     });
     el.querySelector("#consent-close").addEventListener("click", hide);
@@ -95,10 +170,10 @@
 
   function openSettings() {
     if (gpcOn()) {
-      show("Your browser is sending Global Privacy Control, so Microsoft Clarity stays off.", false);
+      show("Your browser is sending Global Privacy Control, so Google Analytics 4 and Microsoft Clarity stay off.", false);
       return;
     }
-    show("Microsoft Clarity helps us see how the site is used. It loads only if you accept. Decline leaves the site unchanged.", true);
+    show("Google Analytics 4 and Microsoft Clarity help us see how the site is used. They load only if you accept. Decline leaves the site unchanged.", true);
   }
 
   document.addEventListener("click", function (event) {
@@ -107,14 +182,15 @@
     openSettings();
   });
 
-  if (gpcOn()) return;
-
-  if (choice() === "accepted") {
-    loadClarity();
+  if (gpcOn() || choice() === "declined") {
+    stopAnalytics();
     return;
   }
 
-  if (choice() === "declined") return;
+  if (choice() === "accepted") {
+    allowAnalytics();
+    return;
+  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {

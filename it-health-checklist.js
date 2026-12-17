@@ -1,7 +1,7 @@
 /* QSTI IT Health Checklist: live scoring.
    Runs only in the visitor's browser. It reads the checkboxes on this page and writes
-   the counts, percentages, and grades back into the page. It does not save, store, or send
-   anything: no cookies, no localStorage, no network requests, no forms, no analytics. */
+   the counts, percentages, and grades back into the page. This script does not save, store,
+   or send anything: no cookies, no localStorage, no network requests, no forms, and no analytics of its own. */
 (function () {
   "use strict";
 
