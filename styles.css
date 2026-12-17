@@ -527,6 +527,16 @@ h1, h2, h3, h4 {
 
 .cta-banner .hero-cta {
   margin-top: 1.25rem;
+  align-items: stretch;
+}
+
+.cta-banner .hero-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  text-align: center;
 }
 
 .ihc-download {
@@ -1065,6 +1075,16 @@ footer .container {
   }
 
   .hero .hero-cta .btn-hero {
+    width: 100%;
+  }
+
+  .cta-banner .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .cta-banner .hero-cta .btn {
     width: 100%;
   }
 }
