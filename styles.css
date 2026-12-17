@@ -773,6 +773,62 @@ h1, h2, h3, h4 {
   background: linear-gradient(180deg, #111827 0%, var(--black) 100%);
 }
 
+.policy-card-label {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .policy-table-wrap {
+    overflow-x: visible;
+  }
+
+  .policy-table,
+  .policy-table tbody,
+  .policy-table tr,
+  .policy-table th,
+  .policy-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .policy-table thead {
+    display: none;
+  }
+
+  .policy-table caption {
+    display: block;
+  }
+
+  .policy-table tr {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 0.6rem;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+
+  .policy-table tbody th {
+    background: #000;
+    padding: 0.75rem 1rem;
+    border: 0;
+    overflow-wrap: break-word;
+  }
+
+  .policy-table td {
+    border: 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    padding: 0.65rem 1rem;
+    overflow-wrap: break-word;
+  }
+
+  .policy-card-label {
+    display: block;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+}
+
 .consent-banner {
   position: fixed;
   left: 1rem;
