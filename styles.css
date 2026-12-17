@@ -408,6 +408,12 @@ h1, h2, h3, h4 {
   transition: all 0.2s;
 }
 
+/* Homepage hero pair only. Same specificity as the hover rule below, and listed first, so hover, focus-visible, and active stay as they are. */
+.hero .hero-cta .btn-hero.btn-ghost {
+  background: transparent;
+  border-color: var(--accent);
+}
+
 .hero .hero-cta .btn-hero:hover,
 .hero .hero-cta .btn-hero:focus-visible {
   border-color: var(--accent);
@@ -429,6 +435,12 @@ h1, h2, h3, h4 {
   background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(0, 0, 0, 0.65) 100%);
   color: var(--text);
   border: 1px solid var(--black);
+}
+
+/* Homepage bottom CTA pair only. Same specificity as the hover rule below, and listed first, so hover stays as it is. */
+.btn-secondary.btn-ghost {
+  background: transparent;
+  border-color: var(--accent);
 }
 
 .btn-secondary:hover {
