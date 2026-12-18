@@ -3,7 +3,9 @@
 .ihc-wrap { max-width: 880px; padding-top: 2rem; padding-bottom: 4rem; }
 .ihc-hero { padding-bottom: 2.25rem; }
 .ihc-kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 0.4rem; }
-.ihc-subtitle { font-size: 1.3rem; color: #f1f5f9; margin-bottom: 1.25rem; }
+.ihc-subtitle { font-size: 1.3rem; color: #f1f5f9; margin-bottom: 0.75rem; }
+.ihc-skip { max-width: 36rem; margin: 0 auto 1.25rem; color: var(--text-muted); font-size: 1rem; }
+.ihc-hero a:not(.btn) { color: var(--accent); font-weight: 600; }
 .ihc-points { list-style: none; display: inline-grid; gap: 0.5rem; text-align: left; margin: 0 auto 1.5rem; }
 .ihc-points li { position: relative; padding-left: 1.9rem; color: var(--text); }
 .ihc-points li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 1.05rem; height: 1.05rem; border: 2px solid var(--accent); border-radius: 0.25rem; }
@@ -179,6 +181,9 @@
 @media print { .ihc-dollars { background: #fff !important; border-left: 4px solid #f59e0b !important; } }
 
 /* phones: keep all reading text at 16px or larger; only uppercase labels are smaller */
+@media screen and (max-width: 480px) {
+  .ihc-cta .btn { display: flex; width: 100%; justify-content: center; text-align: center; white-space: normal; box-sizing: border-box; }
+}
 @media screen and (max-width: 768px) {
   .ihc-sub, .why summary, .ihc-toc a, .ihc-table small, .ihc-table thead th, .ihc-table td.na, .ihc-key .pct, .ihc-table tbody th { font-size: 1rem; }
   .ihc-kicker, .ihc-contact span { font-size: 0.875rem; }
