@@ -933,22 +933,6 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-.offer-guarantee {
-  margin: 1.25rem 0 0;
-  padding: 0.9rem 1rem;
-  border-left: 4px solid var(--accent);
-  border-radius: 0.4rem;
-  background: rgba(0, 0, 0, 0.4);
-}
-
-.content .offer-guarantee h3 {
-  margin: 0 0 0.35rem;
-}
-
-.offer-guarantee p {
-  margin: 0;
-}
-
 .offer-actions {
   margin-top: 1.25rem;
 }
