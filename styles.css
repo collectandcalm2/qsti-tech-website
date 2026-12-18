@@ -340,7 +340,7 @@ main {
 }
 
 .hero {
-  padding: 6rem 0 4rem;
+  padding: 6rem 0 2rem;
   text-align: center;
   background:
     radial-gradient(ellipse 80% 70% at 50% 35%, rgba(0, 0, 0, 0.15) 0%, transparent 70%),
@@ -380,6 +380,13 @@ h1, h2, h3, h4 {
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
+}
+
+.hero-bridge {
+  max-width: 42rem;
+  margin: 2.5rem auto 0;
+  line-height: 1.6;
+  text-align: center;
 }
 
 .btn {
