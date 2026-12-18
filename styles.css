@@ -696,6 +696,9 @@ h1, h2, h3, h4 {
 .package-card .btn {
   margin-top: auto;
   align-self: flex-start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 /* Offer stacks: one column, so a 412px screen does not scroll sideways. */
