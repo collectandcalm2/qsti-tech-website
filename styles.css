@@ -1262,7 +1262,8 @@ footer .container {
   min-height: 44px;
   min-width: 44px;
   padding: 0.4rem 0.75rem;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .footer-social a:hover,
