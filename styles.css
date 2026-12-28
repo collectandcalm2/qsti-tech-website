@@ -1240,6 +1240,37 @@ footer .container {
   text-decoration: underline;
 }
 
+.footer-social {
+  margin: 0.65rem 0 0.75rem;
+}
+
+.footer-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  text-decoration: underline;
+}
+
 .footer-bar {
   display: flex;
   flex-direction: column;
